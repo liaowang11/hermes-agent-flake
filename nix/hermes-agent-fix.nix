@@ -15,8 +15,8 @@ let
       --replace-fail '    for entry in source.iterdir():' \
         $'    def copy_writable(source_file, target_file):\n        result = shutil.copy2(source_file, target_file)\n        Path(target_file).chmod(Path(target_file).stat().st_mode | 0o600)\n        return result\n\n    for entry in source.iterdir():' \
       --replace-fail 'shutil.copy2(entry, target)' 'copy_writable(entry, target)' \
-      --replace-fail 'shutil.copytree(entry, target, ignore=ignore)' \
-        $'shutil.copytree(entry, target, ignore=ignore, copy_function=copy_writable)\n            for directory, _, _ in os.walk(target):\n                Path(directory).chmod(Path(directory).stat().st_mode | 0o700)'
+      --replace-fail 'shutil.copytree(long_root(entry), long_root(target), ignore=ignore)' \
+        $'shutil.copytree(long_root(entry), long_root(target), ignore=ignore, copy_function=copy_writable)\n            for directory, _, _ in os.walk(target):\n                Path(directory).chmod(Path(directory).stat().st_mode | 0o700)'
     # The wrapper supplies the pinned tools. A user PM store under
     # $HERMES_HOME/tools drifts on every source bump, and a Nix rebuild cannot
     # fix it, so an external install keeps PATH activation but drops the warning.
