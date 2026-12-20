@@ -69,7 +69,7 @@
           assert delivery_for("bot_room") is False, "room member turns cannot receive a later wake"
           PY
           ${hermesPackage}/bin/hermes --version > version.txt
-          grep -F '0.23.1' version.txt
+          grep -F '1.0.7' version.txt
           # A stale user PM store must not make every command warn.
           mkdir -p "$HOME/.hermes/tools"
           echo '{"schema":1,"packages":{}}' > "$HOME/.hermes/tools/facts.json"

@@ -21,8 +21,8 @@ let
     # $HERMES_HOME/tools drifts on every source bump, and a Nix rebuild cannot
     # fix it, so an external install keeps PATH activation but drops the warning.
     substituteInPlace "$out/hermes_cli/venv_sync.py" \
-      --replace-fail $'    problems = pm.activate()\n    if not problems:' \
-        $'    problems = pm.activate()\n    if not problems or read_install_stamp(project_root).get("updateMechanism") == "external":'
+      --replace-fail $'    if not problems:\n        return None\n    steward = sealed_steward(Path(project_root))' \
+        $'    if not problems or read_install_stamp(project_root).get("updateMechanism") == "external":\n        return None\n    steward = sealed_steward(Path(project_root))'
     # The wake footer's "do not reply to any earlier chat message" clause made
     # gpt-6.1-terra answer every message_agent reply and delivery failure with
     # [SILENT], so Bill never saw the teammate's answer. Keep the provenance
@@ -44,7 +44,7 @@ let
   '';
   versionedPackage = upstreamPkg.override {
     # Plugin requirements read this release base from the managed install stamp.
-    version = "0.23.1";
+    version = "1.0.7";
   };
 in
 symlinkJoin {
